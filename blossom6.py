@@ -356,7 +356,7 @@ try:
 
         #so it doesnt work when i for example say some_value= whole but it is fine when i write the whole straightt
     
-        #I AM SO STUPID OMFG
+        #I AM SO STUPID
 
         pointxy = ([[0, canvas_info["center_y"]]])
 
