@@ -1,5 +1,7 @@
 #THIS IS THE VERSION I AM FULLY CONFIDENT GANG
 #GONNA PULL OUT THIS SHI WITH 0 AI
+#beyond allat the next target is to learn doing what i told myself that ill do today
+#without wasting a sunday afternoon by doing nothing
 import shutil 
 import time
 import math
