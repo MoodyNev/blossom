@@ -366,25 +366,28 @@ try:
         #one for the left and one for the right half of the terminal (i want em symmetrical)
         #and there is going to be another loop for the flower
         
+        #left wave
         for height in heights:
             x_value = s_value * debug_value
             theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 15
             # dont forget to make everything in a way that everything meets at a single point
             # so we gotta play with the max length in a way so that when the whole is 0 the terminal length is also 0
             y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
-
-            # kinda want the flower to rotate and i dont want it to be perfecty symmetrical
-            # make the curves smoother
-            # the flower doent meet at the center atm
-            # also test adding a little rotation to the flower 
-            # also the petal number shouldnt be based on the loop count but different frequenciess
             
             #making curves smoother requires somepthing called curved interpolation
             pointxy.append([x_value,y_value])
-            debug_value += 1
+            debug_value += 1# make the curves smoother
+        # the flower doent meet at the center atm
+        # also test adding a little rotation to the flower 
+        # also the petal number shouldnt be based on the loop count but different frequenciess
                         
-
+        #flower
         debug_value = 1
+        # kinda want the flower to rotate and i dont want it to be perfecty symmetrical
+        # make the curves smoother
+        # the flower doent meet at the center atm
+        # also test adding a little rotation to the flower 
+        # also the petal number shouldnt be based on the loop count but different frequenciess
         for height in reversed(heights):
             x_value = s_value * debug_value + canvas_info["center_x"]
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 15
@@ -394,6 +397,7 @@ try:
             previous_x = x_value
             previous_y = y_value
 
+        #right wave
         debug_value = 1
         for height in heights:
             x_value = s_value * debug_value
