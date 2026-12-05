@@ -351,7 +351,8 @@ try:
         debug_value = 1
         previous_x = 0
         previous_y = canvas_info["center_y"]
-        s_value = (int) (canvas_info["cols"] / NUM_BANDS)
+        wave_heights = heights[0:9]
+        s_value = (int) (canvas_info["cols"] / len(wave_heights))
 
         #the amount of petals multiplied by this number
         lol = 1
@@ -366,10 +367,11 @@ try:
         #one for the left and one for the right half of the terminal (i want em symmetrical)
         #and there is going to be another loop for the flower
         
+        
         #left wave
-        for height in heights:
+        for height in wave_heights:
             x_value = s_value * debug_value
-            theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 15
+            theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7
             # dont forget to make everything in a way that everything meets at a single point
             # so we gotta play with the max length in a way so that when the whole is 0 the terminal length is also 0
             y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
@@ -388,9 +390,9 @@ try:
         # the flower doent meet at the center atm
         # also test adding a little rotation to the flower 
         # also the petal number shouldnt be based on the loop count but different frequenciess
-        for height in reversed(heights):
+        for height in reversed(wave_heights):
             x_value = s_value * debug_value + canvas_info["center_x"]
-            theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 15
+            theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 7
             y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             pointxy.append([x_value,y_value])
             debug_value += 1
