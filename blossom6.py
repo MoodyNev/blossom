@@ -348,20 +348,19 @@ try:
 
         #task: give a proper shape to waveforms
         #since we are not increasing the sample rate, we are gonna use sin to create more wavelike forms
-        debug_value = 1
-        previous_x = 0
-        previous_y = canvas_info["center_y"]
+        debug_value = 0
+        #previous_x = 0
+        #previous_y = canvas_info["center_y"]
         wave_heights = heights[0:9]
-        s_value = (int) (canvas_info["cols"] / len(wave_heights))
+        s_value = canvas_info["cols"] / len(wave_heights)
 
         #the amount of petals multiplied by this number
         lol = 1
 
         #so it doesnt work when i for example say some_value= whole but it is fine when i write the whole straightt
-    
         #I AM SO STUPID
 
-        pointxy = ([[0, canvas_info["center_y"]]])
+        pointxy = []# ([[0, canvas_info["center_y"]]])
 
         #since i want the flower and the wave to respond to different things, i am going to make 3 different for loops
         #one for the left and one for the right half of the terminal (i want em symmetrical)
@@ -383,8 +382,8 @@ try:
         # also test adding a little rotation to the flower 
         # also the petal number shouldnt be based on the loop count but different frequenciess
                         
-        #flower
-        debug_value = 1
+        #right-wave
+        debug_value = 0
         # kinda want the flower to rotate and i dont want it to be perfecty symmetrical
         # make the curves smoother
         # the flower doent meet at the center atm
@@ -393,13 +392,15 @@ try:
         for height in reversed(wave_heights):
             x_value = s_value * debug_value + canvas_info["center_x"]
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 7
-            y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
+            y_value = canvas_info["center_y"] - height *debug_value
+            #y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             pointxy.append([x_value,y_value])
             debug_value += 1
             previous_x = x_value
             previous_y = y_value
 
-        #right wave
+        #flower
+        s_value = canvas_info["cols"] / len(heights)
         debug_value = 1
         for height in heights:
             x_value = s_value * debug_value
@@ -415,6 +416,7 @@ try:
         #here is the interpolation
         pointxy.append([canvas_info["cols"] * 2, canvas_info["center_y"]])
         xs,ys = zip(*pointxy)
+        #print(xs)
         cs = CubicSpline(xs,ys)
         smooth_x = np.linspace(xs[0], xs[-1], 500)
         smooth_y = cs(smooth_x)
@@ -436,10 +438,6 @@ try:
             fps_frames = 0
             fps_timer = now
 
-        
-        #print(analysis_buffer)
-        #draw_circle(canvas, canvas_info["center_x"], canvas_info["center_y"], 40)
-        #print(band_edges)
         sys.stdout.write("\033[H" + render_canvas(canvas) + "\033[J")
         sys.stdout.flush()
         canvas = create_canvas(canvas_info["cols"], canvas_info["rows"])
