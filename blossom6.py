@@ -392,7 +392,8 @@ try:
         for height in reversed(wave_heights):
             x_value = s_value * debug_value + canvas_info["center_x"]
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 7
-            y_value = canvas_info["center_y"] - height *debug_value
+            sign = (-1) **debug_value
+            y_value = canvas_info["center_y"] - height *sign
             #y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             pointxy.append([x_value,y_value])
             debug_value += 1
