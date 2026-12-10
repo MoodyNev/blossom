@@ -362,7 +362,7 @@ try:
         #ANOTHER IMPORTANT PROGRESS ATM 
         #we are making we wave move based on time, because i dont like stille Wellen
         history.appendleft(bass)
-        #print(history)
+        #print(history))
         #print(wave_heights)
         #left wave
         for height in history:
