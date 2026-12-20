@@ -1,5 +1,9 @@
-#THIS IS THE VERSION I AM FULLY CONFIDENT GANG
-#GONNA PULL OUT THIS SHI WITH 0 AI
+#just come back everytime when you are lost (god my attention span and maths is cooked)
+#the code isnt compiling right now fix it
+#the compiles again
+#now youiare trying to implement the new maths
+
+
 #beyond allat the next target is to learn doing what i told myself that ill do today
 #without wasting a sunday afternoon by doing nothing
 import shutil 
@@ -344,6 +348,10 @@ try:
             height = max(0,min(MAX_HEIGHT,height))
             heights.append(height)
 
+        #-------------------------------------------
+        # this is the place i am working on right now
+        #-------------------------------------------
+
         #task: give a proper shape to waveforms
         #since we are not increasing the sample rate, we are gonna use sin to create more wavelike forms
         debug_value = 0
@@ -353,7 +361,7 @@ try:
         bass = np.max(wave_heights)
         s_value = canvas_info["cols"] / len(wave_heights)
 
-        pointxy = []# ([[0, canvas_info["center_y"]]]) , this was not neccesary since i set the debug value to 0 at the beginning 
+        pointxy = []
 
         #since i want the flower and the wave to respond to different things, i am going to make 3 different for loops
         #one for the left and one for the right half of the terminal (i want em symmetrical)
@@ -361,11 +369,11 @@ try:
         
         #ANOTHER IMPORTANT PROGRESS ATM 
         #we are making we wave move based on time, because i dont like stille Wellen
-        history.appendleft(bass)
+        #history.appendleft(bass)
         #print(history))
         #print(wave_heights)
         #left wave
-        for height in history:
+        for height in wave_heights:
             x_value = s_value * debug_value
             theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7 
             # dont forget to make everything in a way that everything meets at a single point
@@ -375,6 +383,28 @@ try:
             #making curves smoother requires something called curved interpolation
             pointxy.append([x_value,y_value])
             debug_value += 1# make the curves smoother
+
+        #HISTORY_LEN = 60
+        #history = deque([0.0] * HISTORY_LEN, maxlen=HISTORY_LEN)
+
+        bass = np.max(smoothed[0:9])
+        #history.appendleft(bass) 
+
+        width = canvas_info["width"]          # pixel width (cols * 2)
+        cx = canvas_info["center_x"]
+        cy = canvas_info["center_y"]
+        WAVE_SCALE = canvas_info["height"] * 0.4
+
+        """ for x in range(width):
+            d = cx -x                              # distance from center
+            index = int(d / cx * (HISTORY_LEN - 1))       # 0 at center, 59 at edge
+            size = history[index]                         # how loud it was back then
+
+            shape = math.cos(d / cx * 2 * math.pi * 3)    # up/down pattern, -1..1
+            y = cy - shape * size * WAVE_SCALE
+
+            pointxy.append((x, y))
+        print(pointxy) """
                         
         #right-wave
         debug_value = 0
@@ -387,6 +417,10 @@ try:
             debug_value += 1
             previous_x = x_value
             previous_y = y_value
+
+        #-------------------------------------
+        #until here for now
+        #-------------------------------------
 
         #flower
         #the amount of petals multiplied by this number
