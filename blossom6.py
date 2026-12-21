@@ -1,7 +1,7 @@
 #just come back everytime when you are lost (god my attention span and maths is cooked)
 #the code isnt compiling right now fix it
 #the compiles again
-#now youiare trying to implement the new maths
+#now youiare trying to implement the new maths meaning the one with symmetrical drawing and ceiling limitation
 
 
 #beyond allat the next target is to learn doing what i told myself that ill do today
@@ -348,9 +348,9 @@ try:
             height = max(0,min(MAX_HEIGHT,height))
             heights.append(height)
 
-        #-------------------------------------------
+        #----------------------------------------------------------------------------------------------------------------------------------
         # this is the place i am working on right now
-        #-------------------------------------------
+        #----------------------------------------------------------------------------------------------------------------------------------
 
         #task: give a proper shape to waveforms
         #since we are not increasing the sample rate, we are gonna use sin to create more wavelike forms
@@ -373,21 +373,33 @@ try:
         #print(history))
         #print(wave_heights)
         #left wave
+        bass = np.max(smoothed[0:9])
         for height in wave_heights:
             x_value = s_value * debug_value
             theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7 
-            # dont forget to make everything in a way that everything meets at a single point
-            # so we gotta play with the max length in a way so that when the whole is 0 the terminal length is also 0
-            #y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             y_value = canvas_info["center_y"] - np.sin(theta) * height * canvas_info["rows"] * 0.04
-            #making curves smoother requires something called curved interpolation
+            #couple constants for the new formula
+            
+            """ cy = canvas_info["center_y"]
+            
+            d = cx - height
+            shape = math.cos(d / cx * 2 * math.pi * 3)
+            y_value = canvas_info["center_y"] - shape * bass *100 """
+            cx = canvas_info["center_x"]
+            cy = canvas_info["center_y"]
+            d = abs(height - cx)
+            wavelength = 10
+            v = 20
+            k = 2 * math.pi / wavelength
+            t = time.perf_counter()
+            y_value = math.cos(k * d - k * v * t) * 20 + cy
             pointxy.append([x_value,y_value])
-            debug_value += 1# make the curves smoother
+            debug_value += 1
 
         #HISTORY_LEN = 60
         #history = deque([0.0] * HISTORY_LEN, maxlen=HISTORY_LEN)
 
-        bass = np.max(smoothed[0:9])
+        
         #history.appendleft(bass) 
 
         width = canvas_info["width"]          # pixel width (cols * 2)
@@ -413,14 +425,14 @@ try:
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 7
             sign = (-1) **debug_value
             y_value = canvas_info["center_y"] - height *sign
-            pointxy.append([x_value,y_value])
+            #pointxy.append([x_value,y_value])
             debug_value += 1
             previous_x = x_value
             previous_y = y_value
 
-        #-------------------------------------
+        #---------------------------------------------------------------------------------------------------------------
         #until here for now
-        #-------------------------------------
+        #---------------------------------------------------------------------------------------------------------------
 
         #flower
         #the amount of petals multiplied by this number
@@ -447,7 +459,7 @@ try:
             debug_value += 1
 
         #here is the interpolation
-        pointxy.append([canvas_info["cols"] * 2, canvas_info["center_y"]])
+        pointxy.append([canvas_info["cols"] , canvas_info["center_y"]])
         xs,ys = zip(*pointxy)
         cs = CubicSpline(xs,ys)
         smooth_x = np.linspace(xs[0], xs[-1], 500)
