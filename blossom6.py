@@ -380,11 +380,7 @@ try:
             y_value = canvas_info["center_y"] - np.sin(theta) * height * canvas_info["rows"] * 0.04
             #couple constants for the new formula
             
-            """ cy = canvas_info["center_y"]
-            
-            d = cx - height
-            shape = math.cos(d / cx * 2 * math.pi * 3)
-            y_value = canvas_info["center_y"] - shape * bass *100 """
+           
             cx = canvas_info["center_x"]
             cy = canvas_info["center_y"]
             d = abs(height - cx)
