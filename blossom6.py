@@ -393,7 +393,7 @@ try:
             debug_value += 1
 
         #HISTORY_LEN = 60
-        #history = deque([0.0] * HISTORY_LEN, maxlen=HISTORY_LEN)
+        #history = deque([0.0] * HISTORY_LEN, maxlen=HISTORY_LEN))
 
         
         #history.appendleft(bass) 
