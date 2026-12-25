@@ -360,6 +360,8 @@ try:
         wave_heights = heights[0:9]
         bass = np.max(wave_heights)
         s_value = canvas_info["cols"] / len(wave_heights)
+        cx = canvas_info["center_x"]
+        cy = canvas_info["center_y"]
 
         pointxy = []
 
@@ -369,22 +371,15 @@ try:
         
         #ANOTHER IMPORTANT PROGRESS ATM 
         #we are making we wave move based on time, because i dont like stille Wellen
-        #history.appendleft(bass)
-        #print(history))
-        #print(wave_heights)
         #left wave
         bass = np.max(smoothed[0:9])
         for height in wave_heights:
             x_value = s_value * debug_value
             theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7 
             y_value = canvas_info["center_y"] - np.sin(theta) * height * canvas_info["rows"] * 0.04
-            #couple constants for the new formula
-            
-           
-            cx = canvas_info["center_x"]
-            cy = canvas_info["center_y"]
-            d = abs(height - cx)
-            wavelength = 10
+            #couple constants for the new formula           
+            d = abs(cx - x_value) # this is supposed to be distance
+            wavelength = 20
             v = 20
             k = 2 * math.pi / wavelength
             t = time.perf_counter()
@@ -392,28 +387,11 @@ try:
             pointxy.append([x_value,y_value])
             debug_value += 1
 
-        #HISTORY_LEN = 60
-        #history = deque([0.0] * HISTORY_LEN, maxlen=HISTORY_LEN))
-
-        
-        #history.appendleft(bass) 
-
         width = canvas_info["width"]          # pixel width (cols * 2)
         cx = canvas_info["center_x"]
         cy = canvas_info["center_y"]
         WAVE_SCALE = canvas_info["height"] * 0.4
 
-        """ for x in range(width):
-            d = cx -x                              # distance from center
-            index = int(d / cx * (HISTORY_LEN - 1))       # 0 at center, 59 at edge
-            size = history[index]                         # how loud it was back then
-
-            shape = math.cos(d / cx * 2 * math.pi * 3)    # up/down pattern, -1..1
-            y = cy - shape * size * WAVE_SCALE
-
-            pointxy.append((x, y))
-        print(pointxy) """
-                        
         #right-wave
         debug_value = 0
         for height in reversed(wave_heights):
@@ -421,10 +399,19 @@ try:
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 7
             sign = (-1) **debug_value
             y_value = canvas_info["center_y"] - height *sign
-            #pointxy.append([x_value,y_value])
+            d = abs(cx - x_value)
+            t = time.perf_counter()
+            y_value = math.cos(k * d - k * v * t) * 20 + cy
+            pointxy.append([x_value,y_value])
             debug_value += 1
             previous_x = x_value
             previous_y = y_value
+
+        x_value = s_value * debug_value + canvas_info["center_x"]
+        d = abs(cx - x_value)
+        t = time.perf_counter()
+        y_value = math.cos(k * d - k * v * t) * 20 + cy
+        pointxy.append([canvas_info["cols"] *2 ,y_value])
 
         #---------------------------------------------------------------------------------------------------------------
         #until here for now
@@ -455,7 +442,6 @@ try:
             debug_value += 1
 
         #here is the interpolation
-        pointxy.append([canvas_info["cols"] , canvas_info["center_y"]])
         xs,ys = zip(*pointxy)
         cs = CubicSpline(xs,ys)
         smooth_x = np.linspace(xs[0], xs[-1], 500)
