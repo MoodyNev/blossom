@@ -362,7 +362,14 @@ try:
         s_value = canvas_info["cols"] / len(wave_heights)
         cx = canvas_info["center_x"]
         cy = canvas_info["center_y"]
+        #couple constants for the new formula 
+        wavelength = 10
+        v = 20
+        k = 2 * math.pi / wavelength
 
+        #kinda dont get why we need these
+        width = canvas_info["width"]          # pixel width (cols * 2)
+        WAVE_SCALE = canvas_info["height"] * 0.4
         pointxy = []
 
         #since i want the flower and the wave to respond to different things, i am going to make 3 different for loops
@@ -376,21 +383,13 @@ try:
         for height in wave_heights:
             x_value = s_value * debug_value
             theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7 
-            y_value = canvas_info["center_y"] - np.sin(theta) * height * canvas_info["rows"] * 0.04
-            #couple constants for the new formula           
+            y_value = canvas_info["center_y"] - np.sin(theta) * height * canvas_info["rows"] * 0.04  
             d = abs(cx - x_value) # this is supposed to be distance
-            wavelength = 20
-            v = 20
-            k = 2 * math.pi / wavelength
             t = time.perf_counter()
             y_value = math.cos(k * d - k * v * t) * 20 + cy
             pointxy.append([x_value,y_value])
+            set_pixel(canvas, int( x_value), int(y_value))
             debug_value += 1
-
-        width = canvas_info["width"]          # pixel width (cols * 2)
-        cx = canvas_info["center_x"]
-        cy = canvas_info["center_y"]
-        WAVE_SCALE = canvas_info["height"] * 0.4
 
         #right-wave
         debug_value = 0
@@ -403,6 +402,7 @@ try:
             t = time.perf_counter()
             y_value = math.cos(k * d - k * v * t) * 20 + cy
             pointxy.append([x_value,y_value])
+            set_pixel(canvas, int(x_value),int( y_value))
             debug_value += 1
             previous_x = x_value
             previous_y = y_value
@@ -435,7 +435,7 @@ try:
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 15
             y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             if(debug_value % 4 == 0):
-                #draw_flower(canvas, canvas_info["center_x"], canvas_info["center_y"], y_value / 4 * height * 0.05, height / lol , 4 * lol )
+                draw_flower(canvas, canvas_info["center_x"], canvas_info["center_y"], y_value / 4 * height * 0.05, height / lol , 4 * lol )
                 lol += 1
                 if lol % 4 == 0:
                     lol = 1
@@ -449,12 +449,12 @@ try:
 
         previous_x = smooth_x[0]
         previous_y = smooth_y[0]
-        for i in range(500):
+        for i in range(250):
             draw_line(canvas, previous_x, previous_y, smooth_x[i], smooth_y[i])
             previous_x = smooth_x[i]
             previous_y = smooth_y[i]
 
-        draw_line(canvas, previous_x, previous_y, canvas_info["cols"] *2 , canvas_info["center_y"])
+        #draw_line(canvas, previous_x, previous_y, canvas_info["cols"] *2 , canvas_info["center_y"]))
         
         fps_frames += 1
         now = time.perf_counter()
