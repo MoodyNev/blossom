@@ -3,6 +3,8 @@
 #the compiles again
 #now youiare trying to implement the new maths meaning the one with symmetrical drawing and ceiling limitation
 #the maths draws way too less points meaning you dont get the accurate shape you want to have
+#so you got the waves working again. but as a result i think we dont need the cublic spline anymore. 
+# this also means that we render each point now, i feel like this consumes way more cpu than it should be already tbh
 
 
 #beyond allat the next target is to learn doing what i told myself that ill do today
@@ -364,8 +366,8 @@ try:
         cx = canvas_info["center_x"]
         cy = canvas_info["center_y"]
         #couple constants for the new formula 
-        wavelength = 20
-        v = 20
+        wavelength = 40
+        v = 80
         k = 2 * math.pi / wavelength
 
         #kinda dont get why we need these
@@ -376,16 +378,17 @@ try:
         #since i want the flower and the wave to respond to different things, i am going to make 3 different for loops
         #one for the left and one for the right half of the terminal (i want em symmetrical)
         #and there is going to be another loop for the flower
-        
-        #ANOTHER IMPORTANT PROGRESS ATM 
-        #we are making we wave move based on time, because i dont like stille Wellen
+
         #left wave
         bass = np.max(smoothed[0:9])
+        length_of_parts = width / 18
 
         t = time.perf_counter()
         for point_x in range(width):
             d = abs(cx - point_x)
-            point_y = math.cos(k * d - k * v * t) * 20 + cy
+            bass_value = abs(int(point_x / length_of_parts) -8)
+            
+            point_y = math.cos(k * d - k * v * t) * smoothed[bass_value] * 100+ cy
             pointxy.append([point_x,point_y])
 
         for height in wave_heights:
@@ -443,7 +446,7 @@ try:
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 15
             y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             if(debug_value % 4 == 0):
-                draw_flower(canvas, canvas_info["center_x"], canvas_info["center_y"], y_value / 4 * height * 0.05, height / lol , 4 * lol )
+                #draw_flower(canvas, canvas_info["center_x"], canvas_info["center_y"], y_value / 4 * height * 0.05, height / lol , 4 * lol )
                 lol += 1
                 if lol % 4 == 0:
                     lol = 1
@@ -461,8 +464,6 @@ try:
             draw_line(canvas, previous_x, previous_y, smooth_x[i], smooth_y[i])
             previous_x = smooth_x[i]
             previous_y = smooth_y[i]
-
-        #draw_line(canvas, previous_x, previous_y, canvas_info["cols"] *2 , canvas_info["center_y"]))
         
         fps_frames += 1
         now = time.perf_counter()
