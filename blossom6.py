@@ -2,6 +2,7 @@
 #the code isnt compiling right now fix it
 #the compiles again
 #now youiare trying to implement the new maths meaning the one with symmetrical drawing and ceiling limitation
+#the maths draws way too less points meaning you dont get the accurate shape you want to have
 
 
 #beyond allat the next target is to learn doing what i told myself that ill do today
@@ -363,7 +364,7 @@ try:
         cx = canvas_info["center_x"]
         cy = canvas_info["center_y"]
         #couple constants for the new formula 
-        wavelength = 10
+        wavelength = 20
         v = 20
         k = 2 * math.pi / wavelength
 
@@ -380,6 +381,13 @@ try:
         #we are making we wave move based on time, because i dont like stille Wellen
         #left wave
         bass = np.max(smoothed[0:9])
+
+        t = time.perf_counter()
+        for point_x in range(width):
+            d = abs(cx - point_x)
+            point_y = math.cos(k * d - k * v * t) * 20 + cy
+            pointxy.append([point_x,point_y])
+
         for height in wave_heights:
             x_value = s_value * debug_value
             theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7 
@@ -387,8 +395,8 @@ try:
             d = abs(cx - x_value) # this is supposed to be distance
             t = time.perf_counter()
             y_value = math.cos(k * d - k * v * t) * 20 + cy
-            pointxy.append([x_value,y_value])
-            set_pixel(canvas, int( x_value), int(y_value))
+            #pointxy.append([x_value,y_value])
+            #set_pixel(canvas, int( x_value), int(y_value))
             debug_value += 1
 
         #right-wave
@@ -401,8 +409,8 @@ try:
             d = abs(cx - x_value)
             t = time.perf_counter()
             y_value = math.cos(k * d - k * v * t) * 20 + cy
-            pointxy.append([x_value,y_value])
-            set_pixel(canvas, int(x_value),int( y_value))
+            #pointxy.append([x_value,y_value])
+            #set_pixel(canvas, int(x_value),int( y_value))
             debug_value += 1
             previous_x = x_value
             previous_y = y_value
@@ -449,7 +457,7 @@ try:
 
         previous_x = smooth_x[0]
         previous_y = smooth_y[0]
-        for i in range(250):
+        for i in range(500):
             draw_line(canvas, previous_x, previous_y, smooth_x[i], smooth_y[i])
             previous_x = smooth_x[i]
             previous_y = smooth_y[i]
