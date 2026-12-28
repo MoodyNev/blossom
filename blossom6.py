@@ -360,32 +360,30 @@ try:
         #----------------------------------------------------------------------------------------------------------------------------------
 
         #for the waves, i am was taking only the bass part here which was vaguely the frequencies: 40-592 (for cava i used the frequencies between 30-500)
+        #currently working on the wave math, you might wanna remove couple of things later on once we get to fixing the flower math
         wave_heights = heights[0:9]
         cx = canvas_info["center_x"]
         cy = canvas_info["center_y"]
-        #couple constants for the new formula 
         wavelength = 40
-        v = 80
+        v = 100
         k = 2 * math.pi / wavelength
-
-        #kinda dont get why we need these
         width = canvas_info["width"]          # pixel width (cols * 2)
         WAVE_SCALE = canvas_info["height"] * 0.4
-        pointxy = []
-
-        #since i want the flower and the wave to respond to different things, i am going to make 3 different for loops
-        #one for the left and one for the right half of the terminal (i want em symmetrical)
-        #and there is going to be another loop for the flower
-
-        #left wave
+        pointxy = []        
         length_of_parts = width / 18
-
         t = time.perf_counter()
         #t = 0
+
+        #instead of two seperate ones i reduced the waves to a single loop
         for point_x in range(width):
             d = abs(cx - point_x) #distance from the center
-            bass_value = min(8,int(d/length_of_parts)) # had to add min because for d = 0 it was returning 9 which is a little out of range for me right now 
-            point_y = math.cos(k * d - k * v * t) * smoothed[bass_value] * 100 + cy
+            band_value = d/length_of_parts
+            band_number = int(band_value)
+            d1 = band_value - band_number
+            d2 = 1 - d1
+            weighted_bass_value = smoothed[band_number] * d2 + smoothed[band_number + 1] * d1
+            #replace smoothed[band_number] with the smoothing calculation 
+            point_y = math.cos(k * d - k * v * t) * weighted_bass_value * 100 + cy
             pointxy.append([point_x,point_y])       
 
         #---------------------------------------------------------------------------------------------------------------
