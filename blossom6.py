@@ -389,40 +389,7 @@ try:
             bass_value = abs(int(point_x / length_of_parts) -8)
             
             point_y = math.cos(k * d - k * v * t) * smoothed[bass_value] * 100+ cy
-            pointxy.append([point_x,point_y])
-
-        for height in wave_heights:
-            x_value = s_value * debug_value
-            theta = (x_value / (canvas_info["cols"] * 2)) * 2 * math.pi * 7 
-            y_value = canvas_info["center_y"] - np.sin(theta) * height * canvas_info["rows"] * 0.04  
-            d = abs(cx - x_value) # this is supposed to be distance
-            t = time.perf_counter()
-            y_value = math.cos(k * d - k * v * t) * 20 + cy
-            #pointxy.append([x_value,y_value])
-            #set_pixel(canvas, int( x_value), int(y_value))
-            debug_value += 1
-
-        #right-wave
-        debug_value = 0
-        for height in reversed(wave_heights):
-            x_value = s_value * debug_value + canvas_info["center_x"]
-            theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 7
-            sign = (-1) **debug_value
-            y_value = canvas_info["center_y"] - height *sign
-            d = abs(cx - x_value)
-            t = time.perf_counter()
-            y_value = math.cos(k * d - k * v * t) * 20 + cy
-            #pointxy.append([x_value,y_value])
-            #set_pixel(canvas, int(x_value),int( y_value))
-            debug_value += 1
-            previous_x = x_value
-            previous_y = y_value
-
-        x_value = s_value * debug_value + canvas_info["center_x"]
-        d = abs(cx - x_value)
-        t = time.perf_counter()
-        y_value = math.cos(k * d - k * v * t) * 20 + cy
-        pointxy.append([canvas_info["cols"] *2 ,y_value])
+            pointxy.append([point_x,point_y])       
 
         #---------------------------------------------------------------------------------------------------------------
         #until here for now
