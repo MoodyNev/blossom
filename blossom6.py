@@ -5,6 +5,10 @@
 #the maths draws way too less points meaning you dont get the accurate shape you want to have
 #so you got the waves working again. but as a result i think we dont need the cublic spline anymore. 
 # this also means that we render each point now, i feel like this consumes way more cpu than it should be already tbh
+#do you wanna know my honest opinion on this project now? it looks like a perfecct illusion of moving but it is nowhere close to what i really wanted 
+#this is gonna take a crazy lot of effort
+#want the waves to have some sort of history after all i guess.
+#locking back in our current problem is: there are crazy jumps between the band switches
 
 
 #beyond allat the next target is to learn doing what i told myself that ill do today
@@ -355,14 +359,8 @@ try:
         # this is the place i am working on right now
         #----------------------------------------------------------------------------------------------------------------------------------
 
-        #task: give a proper shape to waveforms
-        #since we are not increasing the sample rate, we are gonna use sin to create more wavelike forms
-        debug_value = 0
-
-        #for the waves, i am was taking only the bass part here which was vaguely the frequencies: 40-592 (for cava used to use 30-500)
+        #for the waves, i am was taking only the bass part here which was vaguely the frequencies: 40-592 (for cava i used the frequencies between 30-500)
         wave_heights = heights[0:9]
-        bass = np.max(wave_heights)
-        s_value = canvas_info["cols"] / len(wave_heights)
         cx = canvas_info["center_x"]
         cy = canvas_info["center_y"]
         #couple constants for the new formula 
@@ -380,15 +378,14 @@ try:
         #and there is going to be another loop for the flower
 
         #left wave
-        bass = np.max(smoothed[0:9])
         length_of_parts = width / 18
 
         t = time.perf_counter()
+        #t = 0
         for point_x in range(width):
-            d = abs(cx - point_x)
-            bass_value = abs(int(point_x / length_of_parts) -8)
-            
-            point_y = math.cos(k * d - k * v * t) * smoothed[bass_value] * 100+ cy
+            d = abs(cx - point_x) #distance from the center
+            bass_value = min(8,int(d/length_of_parts)) # had to add min because for d = 0 it was returning 9 which is a little out of range for me right now 
+            point_y = math.cos(k * d - k * v * t) * smoothed[bass_value] * 100 + cy
             pointxy.append([point_x,point_y])       
 
         #---------------------------------------------------------------------------------------------------------------
@@ -439,7 +436,6 @@ try:
             fps = fps_frames / (now - fps_timer)
             fps_frames = 0
             fps_timer = now
-
         sys.stdout.write("\033[H" + render_canvas(canvas) + "\033[J")
         sys.stdout.flush()
         canvas = create_canvas(canvas_info["cols"], canvas_info["rows"])
