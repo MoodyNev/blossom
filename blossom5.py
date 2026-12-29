@@ -1,3 +1,7 @@
+#a note for me later: i think this is one of the blossom versions i am proud of the most. 
+#just seeing it reminds me of how i happy i was taking a major step to what i wanted to achieve in terms of visuals
+#also it was the first version i showed to many people around me, so i was also proud of this one
+
 #this is the one where we put everything really in motion nicely synced with the music
 import shutil 
 import time

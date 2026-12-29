@@ -10,7 +10,7 @@
 #want the waves to have some sort of history after all i guess.
 #locking back in our current problem is: there are crazy jumps between the band switches
 #removed the interpolation for now, i think version is way more stable without interpolating and stuff
-#we are getting to history now 
+
 
 
 #beyond allat the next target is to learn doing what i told myself that ill do today
@@ -408,7 +408,7 @@ try:
             theta = (x_value / (canvas_info["cols"]* 2)) * 2 * math.pi * 15
             y_value = canvas_info["center_y"] - height * canvas_info["rows"] * np.sin(theta) * 0.04
             if(debug_value % 4 == 0):
-                #draw_flower(canvas, canvas_info["center_x"], canvas_info["center_y"], y_value / 4 * height * 0.05, height / lol , 4 * lol )
+                draw_flower(canvas, canvas_info["center_x"], canvas_info["center_y"], y_value / 4 * height * 0.05, height / lol , 4 * lol )
                 lol += 1
                 if lol % 4 == 0:
                     lol = 1
