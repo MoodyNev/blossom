@@ -4,11 +4,13 @@
 #now youiare trying to implement the new maths meaning the one with symmetrical drawing and ceiling limitation
 #the maths draws way too less points meaning you dont get the accurate shape you want to have
 #so you got the waves working again. but as a result i think we dont need the cublic spline anymore. 
-# this also means that we render each point now, i feel like this consumes way more cpu than it should be already tbh
+#this also means that we render each point now, i feel like this consumes way more cpu than it should be already tbh
 #do you wanna know my honest opinion on this project now? it looks like a perfecct illusion of moving but it is nowhere close to what i really wanted 
 #this is gonna take a crazy lot of effort
 #want the waves to have some sort of history after all i guess.
 #locking back in our current problem is: there are crazy jumps between the band switches
+#removed the interpolation for now, i think version is way more stable without interpolating and stuff
+#we are getting to history now 
 
 
 #beyond allat the next target is to learn doing what i told myself that ill do today
@@ -21,8 +23,6 @@ import sounddevice as sd
 import sys
 import subprocess
 import threading
-from scipy.interpolate import CubicSpline
-from scipy.interpolate import PchipInterpolator
 from collections import deque
 
 #----------------------------------------USER SPECIFIC CONSTANTS----------------------------------------------
@@ -414,18 +414,10 @@ try:
                     lol = 1
             debug_value += 1
 
-        #here is the interpolation
-        xs,ys = zip(*pointxy)
-        cs = CubicSpline(xs,ys)
-        smooth_x = np.linspace(xs[0], xs[-1], 500)
-        smooth_y = cs(smooth_x)
-
-        previous_x = smooth_x[0]
-        previous_y = smooth_y[0]
-        for i in range(500):
-            draw_line(canvas, previous_x, previous_y, smooth_x[i], smooth_y[i])
-            previous_x = smooth_x[i]
-            previous_y = smooth_y[i]
+        previous_xy = pointxy[0]
+        for i in range(len(pointxy)):
+            draw_line(canvas, previous_xy[0], previous_xy[1], pointxy[i][0], pointxy[i][1])
+            previous_xy = pointxy[i]
         
         fps_frames += 1
         now = time.perf_counter()
