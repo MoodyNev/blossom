@@ -243,8 +243,8 @@ fps_timer = time.perf_counter()
 band_edges = np.geomspace(40,16000, NUM_BANDS +1)
 
 #creating history to achieve what we want
-history_length = int( canvas_info["width"]/4)
-history = deque([0.0]* history_length, maxlen= history_length)
+N = 9
+history = deque([0.0]* N, maxlen= N)
 
 #ACTUAL MAIN PART
 #TO-DO LIST:
@@ -342,44 +342,17 @@ try:
         t = time.perf_counter()
         #t = 0
 
-        #lets go dumb implementation for a test 
-        for point_x in range(0, history_length, 1):
+        #instead of two seperate ones i reduced the waves to a single loop
+        for point_x in range(width):
             d = abs(cx - point_x) #distance from the center
             band_value = d/length_of_parts
             band_number = int(band_value)
             d1 = band_value - band_number
             d2 = 1 - d1
             weighted_bass_value = smoothed[band_number] * d2 + smoothed[band_number + 1] * d1
-            #replace smoothed[band_number] with the smoothing calculation 
-            point_y = math.cos(k * d - k * v * t) * history[point_x] * 100 + cy
-            pointxy.append([point_x,point_y]) 
-
-        
-        #draw the main part only in the middle
-        for point_x in range(history_length, width - history_length, 1):
-            d = abs(cx - point_x) #distance from the center
-            band_value = d/length_of_parts
-            band_number = int(band_value)
-            d1 = band_value - band_number
-            d2 = 1 - d1
-            weighted_bass_value = smoothed[band_number] * d2 + smoothed[band_number + 1] * d1
-            history.appendleft(weighted_bass_value)
             #replace smoothed[band_number] with the smoothing calculation 
             point_y = math.cos(k * d - k * v * t) * weighted_bass_value * 100 + cy
-            pointxy.append([point_x,point_y]) 
-
-        for point_x in range(history_length * 3, history_length * 4, 1):
-            d = abs(cx - point_x) #distance from the center
-            band_value = d/length_of_parts
-            band_number = int(band_value)
-            d1 = band_value - band_number
-            d2 = 1 - d1
-            weighted_bass_value = smoothed[band_number] * d2 + smoothed[band_number + 1] * d1
-            #replace smoothed[band_number] with the smoothing calculation 
-            #print(point_x, point_x - history_length)
-            point_y = math.cos(k * d - k * v * t) * history[point_x - history_length * 3] * 100 + cy
-            
-            pointxy.append([point_x,point_y]) 
+            pointxy.append([point_x,point_y])       
 
         #---------------------------------------------------------------------------------------------------------------
         #until here for now
