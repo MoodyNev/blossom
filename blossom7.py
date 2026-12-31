@@ -243,7 +243,7 @@ fps_timer = time.perf_counter()
 band_edges = np.geomspace(40,16000, NUM_BANDS +1)
 
 #creating history to achieve what we want
-N = 9
+N = canvas_info["width"]
 history = deque([0.0]* N, maxlen= N)
 
 #ACTUAL MAIN PART
@@ -342,6 +342,7 @@ try:
         t = time.perf_counter()
         #t = 0
 
+        
         #instead of two seperate ones i reduced the waves to a single loop
         for point_x in range(width):
             d = abs(cx - point_x) #distance from the center
@@ -349,11 +350,13 @@ try:
             band_number = int(band_value)
             d1 = band_value - band_number
             d2 = 1 - d1
-            weighted_bass_value = smoothed[band_number] * d2 + smoothed[band_number + 1] * d1
+            weighted_bass_value = (smoothed[band_number] * d2 + smoothed[band_number + 1] * d1) 
             #replace smoothed[band_number] with the smoothing calculation 
-            point_y = math.cos(k * d - k * v * t) * weighted_bass_value * 100 + cy
+            #point_y = math.cos(k * d - k * v * t) * weighted_bass_value * 100 + cy 
+            #update coming here
+            point_y = math.cos(k * d - k * v * t) * history[d] * 100 + cy
             pointxy.append([point_x,point_y])       
-
+        history.appendleft(weighted_bass_value)
         #---------------------------------------------------------------------------------------------------------------
         #until here for now
         #---------------------------------------------------------------------------------------------------------------
